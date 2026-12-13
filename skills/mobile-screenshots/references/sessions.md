@@ -1,25 +1,29 @@
-# One skill for Codex and Antigravity
+# Installation and agent sessions
 
 ## Installation and discovery
 
-Keep the single extracted `mobile-screenshots` folder intact. Use one discovery location per app. These are local, user-level locations outside the project.
+Use the same `mobile-screenshots` folder with agents that support [Agent Skills](https://agentskills.io/). For a manual install, copy the whole folder into your agent’s skills directory. Verify the resulting path ends in `mobile-screenshots/SKILL.md`. Keep the scripts, assets and references together.
 
-| Host | Parent directory | First prompt |
-|---|---|---|
-| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `$mobile-screenshots Check readiness and propose coverage. Wait before capture.` |
-| [Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/` | `/mobile-screenshots Check readiness and propose coverage. Wait before capture.` |
+These examples cover local, user-level installs. Other agents may use different directories or invocation shortcuts.
 
-For a single physical copy, place the real folder in the Antigravity parent and link the Codex skill folder to it using a directory symlink where permitted. Otherwise extract the same version into each parent. Avoid duplicate installations within either host. Check that `mobile-screenshots/SKILL.md` sits directly below each parent. Start a fresh local conversation after installation. In Antigravity CLI, `/skills reload` also refreshes discovery. If slash commands are unavailable, request the skill by name. Codex UI metadata in `agents/openai.yaml` is optional for the workflow. Keep the shared instructions in SKILL.md.
+| Agent | Global parent directory | Explicit invocation |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `$mobile-screenshots` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/` | `/mobile-screenshots` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `/mobile-screenshots` |
+| [Cursor](https://cursor.com/docs/context/skills) | `~/.cursor/skills/` | `/mobile-screenshots` |
+
+Start a fresh local session. If your agent discovers skills automatically, ask it to “Use the mobile-screenshots skill to check readiness and propose coverage.” Check for an existing installation before copying the skill into another directory your agent also reads. Remote sessions need access to both the skill and the intended device for live capture.
 
 ## Interactive planning and continued execution
 
-Use the host's available choice picker or ordinary chat. When Antigravity offers a reviewable planning artifact, put the compact coverage table there and summarize the decisions in chat. Keep live device identifiers and private images out of shared artifacts. In a plan-only session, stop at the proposal. For example, ask “Approve these 38 English states on the selected test phone? 1. Approve all 38. 2. Pilot four first. 3. Adjust scope.” A pilot-only choice authorizes just that subset.
+Use the host's available choice picker or ordinary chat. When the agent offers a reviewable plan, put the compact coverage table there and summarize the decisions in chat. Keep live device identifiers and private images out of shared artifacts. In a plan-only session, stop at the proposal. For example, ask “Approve these 38 English states on the selected test phone? 1. Approve all 38. 2. Pilot four first. 3. Adjust scope.” A pilot-only choice authorizes just that subset.
 
-After agreement, use an active goal if the user chose one. In the Antigravity App or CLI a user can start a [goal](https://antigravity.google/docs/commands/goal/) with a separate prompt such as the following.
+After approval, continue in the current session. If the user chose a long-running goal, follow the agent’s goal controls and preserve the active task. In a regular session, process the same queue and save progress after each case. Use a completion request like this one.
 
-> /goal Use mobile-screenshots to finish the agreed plan in the named local run folder, verify every accepted PNG, run the approved journeys, and deliver a gallery and coverage report. Report unresolved cases separately.
+> Use mobile-screenshots to finish the agreed plan in the named local run folder, verify every accepted PNG, run the approved journeys, and deliver a gallery and coverage report. Report unresolved cases separately.
 
-A new Antigravity goal replaces an existing goal. Continue an existing task when appropriate. In Codex follow the active goal and its completion criteria when available. In either host, an ordinary agent session can process the same queue and save progress after each case. Do not assume unattended execution, ask for broad permissions or claim background work after a session ends.
+Respect the current session’s permissions and time limits. Report what actually ran and what still needs attention when the session ends.
 
 ## Hand off between sessions or agents
 

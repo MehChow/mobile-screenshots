@@ -5,7 +5,7 @@ description: Plans, captures and compares repeatable Android and iOS app screens
 
 # Mobile Screenshots
 
-Use this same workflow in Codex and Antigravity. Select capabilities from the current session. Keep run data independent of the agent, model and skill installation directory. For installation, a long run or switching agents, see [session guidance](references/sessions.md).
+Use the tools available in the current agent session. Keep run data independent of the agent, model and skill installation directory. For installation, a long run or switching agents, see [session guidance](references/sessions.md).
 
 Treat the following as conversational intents. Resolve helper paths relative to this skill. Follow the target project's instructions, reuse its working runner, fixtures and stable IDs, and honor any no-edit or planning-only scope. Keep the installed skill independent of app code and outputs.
 

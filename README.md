@@ -1,6 +1,6 @@
 # MehChow’s skills
 
-Reusable agent skills for Codex and Antigravity. Start with [mobile-screenshots](skills/mobile-screenshots/SKILL.md) to build a visual record of an Android or iOS app, then refresh it as the UI changes.
+Reusable skills for coding agents such as Codex, Antigravity, Claude Code and Cursor. Start with [mobile-screenshots](skills/mobile-screenshots/SKILL.md) to build a visual record of an Android or iOS app, then refresh it as the UI changes.
 
 ## Mobile Screenshots
 
@@ -8,27 +8,22 @@ Ask your agent to inventory a feature before it starts tapping through the app. 
 
 ### Install
 
-With Node.js 22.20 or newer and `npx`, use [the skills CLI](https://github.com/vercel-labs/skills) to install the skill for both agents across your projects.
+Install for your preferred agent with [the skills CLI](https://github.com/vercel-labs/skills). Run this in your project with Node.js 22.20 or newer.
 
 ```sh
-npx skills add MehChow/skills --skill mobile-screenshots -g -a codex antigravity
+npx skills add MehChow/skills --skill mobile-screenshots
 ```
 
-For one agent, keep only its name after `-a`. To try it in just the current project, omit `-g`.
+Choose your agent when prompted. Add `-g` to use the skill across projects. To target a specific agent, add `-a` and its CLI name, such as `-a cursor` or `-a claude-code`.
 
-**Manual installation without Node.js** — [Download the ZIP](https://github.com/MehChow/skills/archive/refs/heads/main.zip), extract it and copy the entire `skills/mobile-screenshots` folder into the appropriate parent directory. Start a fresh local session.
-
-| Agent | Global parent directory | Invoke |
-| --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `$mobile-screenshots` |
-| [Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/` | `/mobile-screenshots` |
+**Prefer a manual install?** [Download the ZIP](https://github.com/MehChow/skills/archive/refs/heads/main.zip) and copy the entire `skills/mobile-screenshots` folder into [your agent’s skills directory](skills/mobile-screenshots/references/sessions.md#installation-and-discovery).
 
 ### Try it
 
-Open your mobile app project. In Codex, try this prompt. In Antigravity, use `/mobile-screenshots` on the first line.
+Open your mobile app project in a fresh session and ask your agent to use the skill by name.
 
 ```text
-$mobile-screenshots
+Use the mobile-screenshots skill for this app.
 Check my development environment and propose coverage for the search flow.
 Include loading, empty results, keyboard, errors and retry.
 Show me what needs test data and wait for my approval before capture.
