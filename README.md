@@ -31,6 +31,7 @@ Review the proposed states, choose a device and check which cases need simulated
 
 - **Pilot** — “Capture four representative states using the development build. Let me review them first.”
 - **Full run** — “Finish the approved inventory. Verify the journeys and give me a local gallery and coverage report.”
+- **Compact gallery** — “I’ve reviewed these screenshots. Export the references for OpenPencil.”
 - **Refresh** — “Recapture Search, compare it with the last approved run and investigate unexpected differences.”
 - **Resume** — “Check my saved plan and run folder. Resume verified progress and list anything still blocked.”
 
@@ -39,11 +40,24 @@ Review the proposed states, choose a device and check which cases need simulated
 | Output | What to review |
 | --- | --- |
 | PNG captures and searchable offline gallery | Screens and states grouped by flow, with the expected UI and observed evidence |
+| Reference export after review | Full-resolution images for a lighter gallery or OpenPencil file, with measured size savings |
 | Coverage report | Captured, pending and blocked IDs, duplicate images and how each state was reached |
 | Pixel differences | A changed-pixel count and a black-and-white mask for comparable captures |
 | Optional OpenPencil page | An annotated flow reference when requested and a compatible MCP connection is available |
 
 A pixel difference flags an area to inspect. An animation can change pixels without breaking anything. Likewise, a simulated error screen demonstrates its appearance, while a separate navigation check verifies how users reach it.
+
+## Smaller reference files
+
+After you confirm the screenshots, the agent [exports a separate reference gallery](skills/mobile-screenshots/references/tools.md#export-confirmed-references). Choose a format in plain language.
+
+| Format | Best for |
+| --- | --- |
+| **WebP quality 92 (default)** | Compact galleries and OpenPencil files. Fine details may change slightly. |
+| Lossless WebP | Pixel-accurate review of text, icons and thin lines. |
+| Original PNG | Tools that require PNG or the original file bytes. |
+
+WebP exports keep the PNG when conversion would increase its size. The original captures stay local for resuming runs and comparing pixels. Only the reference gallery and compatible design files get smaller.
 
 ## What you need
 

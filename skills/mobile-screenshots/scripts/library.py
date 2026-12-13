@@ -92,7 +92,7 @@ def read_run(root, verify_files=True):
     return state, cases
 
 
-def compare(current, baseline, root, other, key):
+def compare(current, baseline, root, other, key, output):
     from PIL import ImageChops
     if key not in baseline["cases"]:
         return "added"
@@ -112,15 +112,16 @@ def compare(current, baseline, root, other, key):
     count = mask.width * mask.height - mask.histogram()[0]
     if not count:
         return "identical"
-    path = root / ("diff-" + key + ".png")
+    path = output / ("diff-" + key + ".png")
     data = io.BytesIO()
     mask.point([0] + [255] * 255).save(data, format="PNG")
     write(path, data.getvalue())
     return "1 pixel changed" if count == 1 else f"{count} pixels changed"
 
 
-def report(root, state, other):
+def report(root, state, other, *, output=None, references=None):
     from html import escape
+    output = output or root
     baseline = None
     if other:
         require(root.resolve() != other.resolve(), "Select a different baseline")
@@ -138,10 +139,13 @@ def report(root, state, other):
             methods[case["method"]] += 1
             hashes[result["pixels"]].append(key)
             src = image_path(root, key).relative_to(root).as_posix()
+            if references is not None:
+                row["reference"] = references["images"][key]
+                src = row["reference"]["image"]
             row["image"] = src
             photo = f'<a href="{src}"><img loading="lazy" alt="{key}" src="{src}"></a>'
             if baseline:
-                change = compare(state, baseline, root, other, key)
+                change = compare(state, baseline, root, other, key, output)
                 row["comparison"] = change
                 if change.endswith(("pixel changed", "pixels changed")):
                     row["diff"] = "diff-" + key + ".png"
@@ -158,14 +162,24 @@ def report(root, state, other):
                "duplicates": [ids for ids in hashes.values() if len(ids) > 1],
                "baseline_only": sorted(set(baseline["cases"]) - set(state["cases"])) if baseline else [],
                "cases": rows}
-    save(root / "coverage.json", summary)
+    save(output / "coverage.json", summary)
     template = (Path(__file__).resolve().parent.parent / "assets" / "gallery.html").read_text(encoding="utf-8")
     title = escape(state["plan"]["app"] + " · " + state["plan"]["build"])
     caption = f'{totals["captured"]} / {len(rows)} captured · {totals["blocked"]} blocked · {totals["pending"]} pending'
     if baseline:
         caption += " · Compared with " + escape(baseline["plan"]["build"])
+    if references is not None:
+        counts = references["counts"]
+        if "lossy" in counts:
+            caption += f' · WebP quality {references["quality"]}'
+        if "lossless" in counts:
+            caption += " · Lossless WebP"
+        if "png" in counts:
+            caption += f' · {counts["png"]} original PNGs'
+        if baseline:
+            caption += " · Differences measured on original PNGs"
     html = template.replace("@@SUMMARY@@", caption).replace("@@CARDS@@", "".join(cards)).replace("@@TITLE@@", title)
-    write(root / "index.html", html.encode())
+    write(output / "index.html", html.encode())
     print(caption)
     return 0 if totals["captured"] == len(rows) else 2
 

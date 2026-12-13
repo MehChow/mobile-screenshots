@@ -1,6 +1,6 @@
 ---
 name: mobile-screenshots
-description: Plans, captures and compares repeatable Android and iOS app screenshot libraries. Use for device readiness, screen and dialog coverage, development captures, interrupted runs, offline galleries or OpenPencil flow references. For a single screenshot use the existing device tool.
+description: Plans, captures and compares repeatable Android and iOS app screenshot libraries. Use for device readiness, screen and dialog coverage, development captures, interrupted runs, offline galleries, WebP reference exports or OpenPencil flow references. For a single screenshot use the existing device tool.
 ---
 
 # Mobile Screenshots
@@ -25,6 +25,10 @@ Check which terminal, device CLI, MCP, local image viewer and interaction tools 
 Present a compact, app-specific table of journeys, meaningful states, variants, proposed counts, fixtures, exclusions and unknowns. Distinguish real navigation, staged states and manual checkpoints. Ask whether to accept, narrow, expand or edit that coverage, using interactive choices if available. Otherwise ask in chat with numbered options and a recommended default. In a non-interactive session without authorization, return the proposed scope and unresolved questions before capture. Ask for missing decisions together, including any necessary device choice or permission to modify a project. Honor an already specified scope or explicit delegation. Silence does not approve a pending choice. While waiting, continue independent read-only work.
 
 Keep approved preferences with the project or in the requested external workspace. Reuse them on refresh. Surface material changes as a delta. Never silently expand a subset or shrink the approved denominator. Offer a small pilot for a new setup. Pause for visual approval only when requested or when a consequential choice remains.
+
+## After screenshot review
+
+Once the user confirms the final screenshots or delegates final review, export a separate [reference set](references/tools.md#export-confirmed-references) for gallery delivery and OpenPencil. Coverage approval only authorizes the planned scope. Use WebP quality 92 by default. Honor requests for lossless WebP or original PNG and remember the choice for refreshes. Inspect fine text and colored edges. Keep the original PNGs for resume and pixel comparisons. Skip conversion for diagnosis or comparison alone.
 
 ## Run boundaries
 

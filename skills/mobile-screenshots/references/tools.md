@@ -28,6 +28,25 @@ python scripts/library.py report WORK/plan.json WORK/run-01
 
 For resume, independently recompute the current inputs and compare them with the plan, then run status against the same directory. It checks the saved plan and all accepted file hashes. Restart changed work in a new directory. Never start over in an existing directory or hand-edit the ledger. One writer per run. The tool cannot infer if a file came from the correct screen or whether a user agreed.
 
+## Export confirmed references
+
+Review the final screenshots before using `--confirmed`. This flag records that the caller has confirmed the images. It is separate from plan approval. Check [Pillow WebP support](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#webp) with `python -c "from PIL import features; print(features.check('webp'))"`. Keep the PNG gallery available if WebP is unavailable.
+
+Run one of these from the skill directory with absolute paths. Choose a fresh destination outside the source and baseline. The parent directory must exist.
+
+```text
+python scripts/export_webp.py WORK/run-01 WORK/references --confirmed
+python scripts/export_webp.py WORK/run-01 WORK/lossless --confirmed --lossless
+python scripts/export_webp.py WORK/run-01 WORK/originals --confirmed --png
+python scripts/export_webp.py WORK/approved-pngs WORK/design-assets --confirmed --png-folder
+```
+
+- **Complete run** — Verify every original against its checkpoint. Export a standalone index.html, coverage.json, images and references.json. Pass an original run as `--baseline` to include difference masks computed from the PNGs.
+- **Other runners** — Use `--png-folder` with a flat, curated folder of confirmed PNGs only. This exports images and references.json. It cannot verify an external ledger. Exclude thumbnails, diff masks and private captures.
+- **Quality** — Default to WebP quality 92. Use `--quality N` for another lossy setting from 1 to 100, `--lossless` for pixel-verified WebP or `--png` for byte-identical PNGs. Choose only one option. Quality 100 still uses lossy compression. Inspect small type, colored icons, one-pixel dividers and gradients at native size.
+
+The exporter retains full dimensions and checks alpha and embedded ICC profiles. It keeps a PNG in the bundle when WebP would be as large or larger. Use the per-ID paths, format, hashes and byte counts in references.json. Report actual image savings, including any PNG fallbacks. The original run is still required for resume and future baselines. Deliver the whole reference folder so its links work offline.
+
 ## Compare
 
 ```text
