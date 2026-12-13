@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Mobile screenshots</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10161f;color:#edf2fa;font:15px/1.45 system-ui;padding:clamp(16px,4vw,64px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+h1,h2{letter-spacing:-.03em;line-height:1.15;margin:10px 0;overflow-wrap:anywhere}h2{font-size:20px}small{font-weight:600;color:#9bd8fa}
+input{background:#202b3b;border:1px solid #536c87;border-radius:12px;color:inherit;font:inherit;padding:12px;width:min(100%,330px)}
+input::placeholder{color:#bfd1e4}main{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));align-items:start}
+article{background:#192331;padding:17px;border:1px solid #314359;border-radius:18px;overflow-wrap:anywhere}
+img{display:block;width:100%;border-radius:9px}p{color:#ccdaeb;font-size:14px}a,b{color:#93e3c5}a:focus,input:focus{outline:3px solid #a4d9fa}
+</style></head><body>
+<header><div><small>MOBILE SCREENSHOTS</small><h1>@@TITLE@@</h1><div>@@SUMMARY@@</div></div>
+<input type="search" id="filter" aria-label="Search captures" placeholder="Filter by flow, ID, state or method"></header>
+<main>@@CARDS@@</main>
+<script>
+const search=document.getElementById("filter");
+search.addEventListener("input",()=>{for(const card of document.querySelectorAll("article"))card.hidden=!card.textContent.toLowerCase().includes(search.value.trim().toLowerCase())})
+</script></body></html>

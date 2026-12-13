@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Screenshots"
+  short_description: "Plan, capture and compare mobile app UI states"
+  default_prompt: "Use $mobile-screenshots to check the environment and propose coverage for my approval before capturing this app."

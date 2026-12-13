@@ -1,0 +1,39 @@
+{
+  "approved": false,
+  "app": "org.example.library.dev",
+  "build": "dev-build-42",
+  "source": "example-source-fingerprint",
+  "profile": {
+    "platform": "Android",
+    "device": "Example emulator",
+    "os": "Example OS",
+    "locale": "en",
+    "theme": "light",
+    "width": 1080,
+    "height": 2340,
+    "fontScale": 1,
+    "fixtures": "example-fixture-digest"
+  },
+  "exclusions": [
+    "System sign-in"
+  ],
+  "journeys": [
+    "Browse → search → open book → back"
+  ],
+  "cases": [
+    {
+      "id": "browse-ready",
+      "flow": "Browse",
+      "method": "navigation",
+      "action": "Open Browse",
+      "expect": "Featured heading and at least one book tile"
+    },
+    {
+      "id": "search-offline",
+      "flow": "Search",
+      "method": "staged",
+      "action": "Seed an offline search response",
+      "expect": "Offline panel and retry button"
+    }
+  ]
+}
