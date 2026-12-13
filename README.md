@@ -1,24 +1,22 @@
-# MehChow’s skills
+# Mobile Screenshots
 
-Reusable skills for coding agents such as Codex, Antigravity, Claude Code and Cursor. Start with [mobile-screenshots](skills/mobile-screenshots/SKILL.md) to build a visual record of an Android or iOS app, then refresh it as the UI changes.
+[Mobile Screenshots](skills/mobile-screenshots/SKILL.md) helps your coding agent capture the screens, dialogs and UI states of an Android or iOS app. Build a searchable reference gallery, then refresh it to see what changed between builds.
 
-## Mobile Screenshots
+Use it with Codex, Antigravity, Claude Code, Cursor or another agent that supports [Agent Skills](https://agentskills.io/).
 
-Ask your agent to inventory a feature before it starts tapping through the app. Review the proposed screens, dialogs and states, choose a device and try a small sample. Once you approve coverage, the agent can capture the rest, resume an interrupted run and show what changed.
-
-### Install
+## Install
 
 Install for your preferred agent with [the skills CLI](https://github.com/vercel-labs/skills). Run this in your project with Node.js 22.20 or newer.
 
 ```sh
-npx skills add MehChow/skills --skill mobile-screenshots
+npx skills add MehChow/mobile-screenshots
 ```
 
 Choose your agent when prompted. Add `-g` to use the skill across projects. To target a specific agent, add `-a` and its CLI name, such as `-a cursor` or `-a claude-code`.
 
-**Prefer a manual install?** [Download the ZIP](https://github.com/MehChow/skills/archive/refs/heads/main.zip) and copy the entire `skills/mobile-screenshots` folder into [your agent’s skills directory](skills/mobile-screenshots/references/sessions.md#installation-and-discovery).
+**Prefer a manual install?** [Download the ZIP](https://github.com/MehChow/mobile-screenshots/archive/refs/heads/main.zip) and copy the entire `skills/mobile-screenshots` folder into [your agent’s skills directory](skills/mobile-screenshots/references/sessions.md#installation-and-discovery).
 
-### Try it
+## Capture your first feature
 
 Open your mobile app project in a fresh session and ask your agent to use the skill by name.
 
@@ -29,14 +27,14 @@ Include loading, empty results, keyboard, errors and retry.
 Show me what needs test data and wait for my approval before capture.
 ```
 
-Once you approve the plan, try these follow-ups.
+Review the proposed states, choose a device and check which cases need simulated data. Once you approve the plan, try these follow-ups.
 
 - **Pilot** — “Capture four representative states using the development build. Let me review them first.”
 - **Full run** — “Finish the approved inventory. Verify the journeys and give me a local gallery and coverage report.”
 - **Refresh** — “Recapture Search, compare it with the last approved run and investigate unexpected differences.”
 - **Resume** — “Check my saved plan and run folder. Resume verified progress and list anything still blocked.”
 
-### What you get
+## What you get
 
 | Output | What to review |
 | --- | --- |
@@ -47,7 +45,7 @@ Once you approve the plan, try these follow-ups.
 
 A pixel difference flags an area to inspect. An animation can change pixels without breaking anything. Likewise, a simulated error screen demonstrates its appearance, while a separate navigation check verifies how users reach it.
 
-### What you need
+## What you need
 
 - An agent with access to the app source and an authorized development or test build. You can plan coverage without a connected device.
 - For live capture, a compatible device driver and reachable phone or emulator. The agent reuses existing automation or, with your permission, creates the app-specific navigation and test setup. The bundled scripts handle checks and reports. They do not drive the phone themselves.
@@ -55,7 +53,7 @@ A pixel difference flags an area to inspect. An animation can change pixels with
 
 The helpers have been tested with synthetic PNGs. Live capture depends on the app, platform, permissions and local tools. Use isolated test data and keep real screenshots, device logs and credentials out of public repositories. Review sensitive content before sharing any gallery.
 
-### Guides
+## Guides
 
 [Coverage planning](skills/mobile-screenshots/references/coverage.md) · [Environment checks](skills/mobile-screenshots/references/environment.md) · [Capture workflow](skills/mobile-screenshots/references/capture.md) · [Session handoff](skills/mobile-screenshots/references/sessions.md) · [Review and delivery](skills/mobile-screenshots/references/results.md)
 
