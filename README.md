@@ -8,13 +8,15 @@ Ask your agent to inventory a feature before it starts tapping through the app. 
 
 ### Install
 
-With Node.js and [the skills CLI](https://github.com/vercel-labs/skills), install the skill for both agents across your projects.
+With Node.js 22.20 or newer and `npx`, use [the skills CLI](https://github.com/vercel-labs/skills) to install the skill for both agents across your projects.
 
 ```sh
 npx skills add MehChow/skills --skill mobile-screenshots -g -a codex antigravity
 ```
 
-For one agent, keep only its name after `-a`. To install manually, download this repository and copy the entire [mobile-screenshots folder](skills/mobile-screenshots) into the appropriate parent directory. Start a fresh local session.
+For one agent, keep only its name after `-a`. To try it in just the current project, omit `-g`.
+
+**Manual installation without Node.js** — [Download the ZIP](https://github.com/MehChow/skills/archive/refs/heads/main.zip), extract it and copy the entire `skills/mobile-screenshots` folder into the appropriate parent directory. Start a fresh local session.
 
 | Agent | Global parent directory | Invoke |
 | --- | --- | --- |
@@ -61,3 +63,5 @@ The helpers have been tested with synthetic PNGs. Live capture depends on the ap
 ### Guides
 
 [Coverage planning](skills/mobile-screenshots/references/coverage.md) · [Environment checks](skills/mobile-screenshots/references/environment.md) · [Capture workflow](skills/mobile-screenshots/references/capture.md) · [Session handoff](skills/mobile-screenshots/references/sessions.md) · [Review and delivery](skills/mobile-screenshots/references/results.md)
+
+[MIT License](LICENSE) · Copyright © 2026 MehChow
